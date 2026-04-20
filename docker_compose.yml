@@ -1,0 +1,44 @@
+version: "3.9"
+
+services:
+
+    # Service 1 : backend Python
+    backend:
+        build: ./backend       # utilise le Dockerfile du dossier backend/
+        container_name: csv_backend
+        depends_on:
+      - db                   # attend que PostgreSQL démarre avant de lancer
+        volumes:
+      - ./data:/app/data     # partage le dossier data/ avec le conteneur
+        environment:           # variables d'env accessibles dans le script Python
+            DB_HOST: db          # nom du service = hostname réseau
+            DB_PORT: "5432"
+            DB_NAME: csvdb
+            DB_USER: admin
+            DB_PASSWORD: secret
+        networks:
+      - csv_network
+
+    # Service 2 : base de données PostgreSQL 
+    db:
+        image: postgres:15     # image officielle, pas besoin de Dockerfile
+        container_name: csv_db
+        environment:
+            POSTGRES_DB: csvdb
+            POSTGRES_USER: admin
+            POSTGRES_PASSWORD: secret
+        volumes:
+      - pgdata:/var/lib/postgresql/data  # persistance des données
+        ports:
+      - "5432:5432"          # optionnel : accès depuis ta machine locale
+        networks:
+      - csv_network
+
+# Réseau partagé entre les deux services
+networks:
+    csv_network:
+        driver: bridge
+
+# Volume nommé pour PostgreSQL (persistance)
+volumes:
+    pgdata:

@@ -1,0 +1,42 @@
+1776728699.731314 2026-04-20 19:44:59 MainProcess-153440 MainThread-140265438829440 parsl.dataflow.dflow:99 __init__ INFO: Starting DataFlowKernel with config
+Config(
+    dependency_resolver=None, 
+    executors=(ThreadPoolExecutor(
+        label='threads', 
+        max_threads=2, 
+        remote_monitoring_radio=<parsl.monitoring.radios.multiprocessing.MultiprocessingQueueRadio object at 0x7f9214c3fb60>, 
+        storage_access=None, 
+        thread_name_prefix='ThreadPoolExecutor-threads', 
+        working_dir=None
+    ),), 
+    exit_mode='cleanup', 
+    garbage_collect=True, 
+    initialize_logging=True, 
+    internal_tasks_max_threads=10, 
+    max_idletime=120.0, 
+    memoizer=None, 
+    monitoring=None, 
+    project_name=None, 
+    retries=0, 
+    retry_handler=None, 
+    run_dir='runinfo', 
+    std_autopath=None, 
+    strategy='simple', 
+    strategy_period=5, 
+    usage_tracking=1
+)
+1776728699.731496 2026-04-20 19:44:59 MainProcess-153440 MainThread-140265438829440 parsl.dataflow.dflow:101 __init__ INFO: Parsl version: 2026.04.20
+1776728699.731600 2026-04-20 19:44:59 MainProcess-153440 MainThread-140265438829440 parsl.usage_tracking.usage:119 __init__ DEBUG: Tracking level: 1
+1776728699.731641 2026-04-20 19:44:59 MainProcess-153440 MainThread-140265438829440 parsl.usage_tracking.usage:216 send_start_message INFO: Sending start message for usage tracking
+1776728699.731682 2026-04-20 19:44:59 MainProcess-153440 MainThread-140265438829440 parsl.usage_tracking.usage:167 construct_start_message DEBUG: Usage tracking start message: {'correlator': '85c7e8a7-fef7-4849-8c59-29689c999eea', 'parsl_v': '2026.04.20', 'python_v': '3.14.4', 'platform.system': 'Linux', 'tracking_level': 1}
+1776728699.733883 2026-04-20 19:44:59 MainProcess-153440 MainThread-140265438829440 parsl.usage_tracking.usage:212 send_UDP_message DEBUG: Usage tracking failed: Can't pickle <function udp_messenger at 0x7f9214bcaa30>: it's not the same object as parsl.usage_tracking.usage.udp_messenger
+1776728699.734011 2026-04-20 19:44:59 MainProcess-153440 MainThread-140265438829440 parsl.dataflow.dflow:124 __init__ INFO: Run id is: f172262b-ab36-4472-8944-5a9e666cc28c
+1776728699.753808 2026-04-20 19:44:59 MainProcess-153440 MainThread-140265438829440 parsl.dataflow.dflow:131 __init__ DEBUG: Considering candidate for workflow name: /home/wrlp/Documents/uqac/trimestre-hiver/poo/Project_Docker/.venv/lib/python3.14/site-packages/parsl/dataflow/dflow.py
+1776728699.753923 2026-04-20 19:44:59 MainProcess-153440 MainThread-140265438829440 parsl.dataflow.dflow:131 __init__ DEBUG: Considering candidate for workflow name: /home/wrlp/Documents/uqac/trimestre-hiver/poo/Project_Docker/.venv/lib/python3.14/site-packages/parsl/dataflow/dflow.py
+1776728699.753957 2026-04-20 19:44:59 MainProcess-153440 MainThread-140265438829440 parsl.dataflow.dflow:131 __init__ DEBUG: Considering candidate for workflow name: /home/wrlp/Documents/uqac/trimestre-hiver/poo/Project_Docker/backend/main.py
+1776728699.753985 2026-04-20 19:44:59 MainProcess-153440 MainThread-140265438829440 parsl.dataflow.dflow:137 __init__ DEBUG: Using main.py as workflow name
+1776728699.754376 2026-04-20 19:44:59 MainProcess-153440 MainThread-140265438829440 parsl.dataflow.memoization:335 start INFO: App caching initialized
+1776728699.754487 2026-04-20 19:44:59 MainProcess-153440 MainThread-140265438829440 parsl.jobs.strategy:145 __init__ DEBUG: Scaling strategy: simple
+1776728699.755041 2026-04-20 19:44:59 MainProcess-153440 JobStatusPoller-Timer-Thread-140265387820432-140265383782080 parsl.jobs.strategy:184 _general_strategy DEBUG: general strategy starting with strategy_type simple for 0 executors
+1776728699.755230 2026-04-20 19:44:59 MainProcess-153440 JobStatusPoller-Timer-Thread-140265387820432-140265383782080 parsl.process_loggers:27 wrapped DEBUG: Normal ending for _general_strategy on thread JobStatusPoller-Timer-Thread-140265387820432
+1776728699.757511 2026-04-20 19:44:59 MainProcess-153440 MainThread-140265438829440 parsl.dataflow.dflow:1088 atexit_cleanup WARNING: Python is exiting with a DFK still running. You should call parsl.dfk().cleanup() before exiting to release any resources

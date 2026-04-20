@@ -1,13 +1,4 @@
-# Traitement des données
 pandas==2.2.2
-
-# Parallélisme
 parsl==2024.4.22
-
-# Connexion PostgreSQL
 psycopg2-binary==2.9.9
-
-# Variables d'environnement (optionnel mais pratique)
 python-dotenv==1.0.1
-
-os

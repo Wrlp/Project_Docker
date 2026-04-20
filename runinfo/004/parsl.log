@@ -1,0 +1,108 @@
+1776728715.106328 2026-04-20 19:45:15 MainProcess-153497 MainThread-140113536105344 parsl.dataflow.dflow:99 __init__ INFO: Starting DataFlowKernel with config
+Config(
+    dependency_resolver=None, 
+    executors=(ThreadPoolExecutor(
+        label='threads', 
+        max_threads=2, 
+        remote_monitoring_radio=<parsl.monitoring.radios.multiprocessing.MultiprocessingQueueRadio object at 0x7f6eb6a77b60>, 
+        storage_access=None, 
+        thread_name_prefix='ThreadPoolExecutor-threads', 
+        working_dir=None
+    ),), 
+    exit_mode='cleanup', 
+    garbage_collect=True, 
+    initialize_logging=True, 
+    internal_tasks_max_threads=10, 
+    max_idletime=120.0, 
+    memoizer=None, 
+    monitoring=None, 
+    project_name=None, 
+    retries=0, 
+    retry_handler=None, 
+    run_dir='runinfo', 
+    std_autopath=None, 
+    strategy='simple', 
+    strategy_period=5, 
+    usage_tracking=1
+)
+1776728715.106505 2026-04-20 19:45:15 MainProcess-153497 MainThread-140113536105344 parsl.dataflow.dflow:101 __init__ INFO: Parsl version: 2026.04.20
+1776728715.106601 2026-04-20 19:45:15 MainProcess-153497 MainThread-140113536105344 parsl.usage_tracking.usage:119 __init__ DEBUG: Tracking level: 1
+1776728715.106636 2026-04-20 19:45:15 MainProcess-153497 MainThread-140113536105344 parsl.usage_tracking.usage:216 send_start_message INFO: Sending start message for usage tracking
+1776728715.106673 2026-04-20 19:45:15 MainProcess-153497 MainThread-140113536105344 parsl.usage_tracking.usage:167 construct_start_message DEBUG: Usage tracking start message: {'correlator': '3fbe6a17-55e3-4507-95b7-a6efb5037c49', 'parsl_v': '2026.04.20', 'python_v': '3.14.4', 'platform.system': 'Linux', 'tracking_level': 1}
+1776728715.108638 2026-04-20 19:45:15 MainProcess-153497 MainThread-140113536105344 parsl.usage_tracking.usage:212 send_UDP_message DEBUG: Usage tracking failed: Can't pickle <function udp_messenger at 0x7f6eb6a02a30>: it's not the same object as parsl.usage_tracking.usage.udp_messenger
+1776728715.108755 2026-04-20 19:45:15 MainProcess-153497 MainThread-140113536105344 parsl.dataflow.dflow:124 __init__ INFO: Run id is: cfd3b45c-dd08-47b3-b5ee-68f57695100e
+1776728715.125895 2026-04-20 19:45:15 MainProcess-153497 MainThread-140113536105344 parsl.dataflow.dflow:131 __init__ DEBUG: Considering candidate for workflow name: /home/wrlp/Documents/uqac/trimestre-hiver/poo/Project_Docker/.venv/lib/python3.14/site-packages/parsl/dataflow/dflow.py
+1776728715.126004 2026-04-20 19:45:15 MainProcess-153497 MainThread-140113536105344 parsl.dataflow.dflow:131 __init__ DEBUG: Considering candidate for workflow name: /home/wrlp/Documents/uqac/trimestre-hiver/poo/Project_Docker/.venv/lib/python3.14/site-packages/parsl/dataflow/dflow.py
+1776728715.126039 2026-04-20 19:45:15 MainProcess-153497 MainThread-140113536105344 parsl.dataflow.dflow:131 __init__ DEBUG: Considering candidate for workflow name: /home/wrlp/Documents/uqac/trimestre-hiver/poo/Project_Docker/backend/main.py
+1776728715.126066 2026-04-20 19:45:15 MainProcess-153497 MainThread-140113536105344 parsl.dataflow.dflow:137 __init__ DEBUG: Using main.py as workflow name
+1776728715.126361 2026-04-20 19:45:15 MainProcess-153497 MainThread-140113536105344 parsl.dataflow.memoization:335 start INFO: App caching initialized
+1776728715.126440 2026-04-20 19:45:15 MainProcess-153497 MainThread-140113536105344 parsl.jobs.strategy:145 __init__ DEBUG: Scaling strategy: simple
+1776728715.126841 2026-04-20 19:45:15 MainProcess-153497 JobStatusPoller-Timer-Thread-140113485038992-140113481033408 parsl.jobs.strategy:184 _general_strategy DEBUG: general strategy starting with strategy_type simple for 0 executors
+1776728715.126969 2026-04-20 19:45:15 MainProcess-153497 JobStatusPoller-Timer-Thread-140113485038992-140113481033408 parsl.process_loggers:27 wrapped DEBUG: Normal ending for _general_strategy on thread JobStatusPoller-Timer-Thread-140113485038992
+1776728715.129145 2026-04-20 19:45:15 MainProcess-153497 MainThread-140113536105344 parsl.dataflow.dflow:940 submit DEBUG: Task 0 will be sent to executor threads
+1776728715.129299 2026-04-20 19:45:15 MainProcess-153497 MainThread-140113536105344 parsl.data_provider.files:55 cleancopy DEBUG: Making clean copy of File object <File at 0x7f6eb6811160 url=/home/wrlp/Documents/uqac/trimestre-hiver/poo/Project_Docker/data/input/file2.csv scheme=file netloc= path=/home/wrlp/Documents/uqac/trimestre-hiver/poo/Project_Docker/data/input/file2.csv filename=file2.csv>
+1776728715.129423 2026-04-20 19:45:15 MainProcess-153497 MainThread-140113536105344 parsl.data_provider.data_manager:130 stage_in DEBUG: stage_in checking Staging provider NoOpFileStaging()
+1776728715.129843 2026-04-20 19:45:15 MainProcess-153497 MainThread-140113536105344 parsl.data_provider.file_noop:12 can_stage_in DEBUG: NoOpFileStaging checking file <File at 0x7f6eb6820410 url=/home/wrlp/Documents/uqac/trimestre-hiver/poo/Project_Docker/data/input/file2.csv scheme=file netloc= path=/home/wrlp/Documents/uqac/trimestre-hiver/poo/Project_Docker/data/input/file2.csv filename=file2.csv>
+1776728715.129890 2026-04-20 19:45:15 MainProcess-153497 MainThread-140113536105344 parsl.data_provider.data_manager:89 replace_task DEBUG: stage_in checking Staging provider NoOpFileStaging()
+1776728715.130108 2026-04-20 19:45:15 MainProcess-153497 MainThread-140113536105344 parsl.data_provider.file_noop:12 can_stage_in DEBUG: NoOpFileStaging checking file <File at 0x7f6eb6820410 url=/home/wrlp/Documents/uqac/trimestre-hiver/poo/Project_Docker/data/input/file2.csv scheme=file netloc= path=/home/wrlp/Documents/uqac/trimestre-hiver/poo/Project_Docker/data/input/file2.csv filename=file2.csv>
+1776728715.130152 2026-04-20 19:45:15 MainProcess-153497 MainThread-140113536105344 parsl.dataflow.dflow:748 _add_output_deps DEBUG: Adding output dependencies
+1776728715.130187 2026-04-20 19:45:15 MainProcess-153497 MainThread-140113536105344 parsl.dataflow.dflow:989 submit DEBUG: Added output dependencies
+1776728715.130212 2026-04-20 19:45:15 MainProcess-153497 MainThread-140113536105344 parsl.dataflow.dflow:998 submit DEBUG: Gathering dependencies
+1776728715.130301 2026-04-20 19:45:15 MainProcess-153497 MainThread-140113536105344 parsl.dataflow.dflow:1001 submit DEBUG: Gathered dependencies
+1776728715.130333 2026-04-20 19:45:15 MainProcess-153497 MainThread-140113536105344 parsl.dataflow.dflow:1013 submit INFO: Task 0 submitted for App traiter_csv, not waiting on any dependency
+1776728715.130357 2026-04-20 19:45:15 MainProcess-153497 MainThread-140113536105344 parsl.dataflow.dflow:1017 submit DEBUG: Task 0 has AppFuture: <AppFuture at 0x7f6eb68112b0 state=pending>
+1776728715.130411 2026-04-20 19:45:15 MainProcess-153497 MainThread-140113536105344 parsl.dataflow.dflow:540 _update_task_state INFO: Task 0 initializing state to pending
+1776728715.130989 2026-04-20 19:45:15 MainProcess-153497 Task-Launch_0-140113472640704 parsl.dataflow.memoization:379 check_memo DEBUG: Task 0 will not be memoized
+1776728715.131370 2026-04-20 19:45:15 MainProcess-153497 MainThread-140113536105344 parsl.dataflow.dflow:940 submit DEBUG: Task 1 will be sent to executor threads
+1776728715.131594 2026-04-20 19:45:15 MainProcess-153497 MainThread-140113536105344 parsl.data_provider.files:55 cleancopy DEBUG: Making clean copy of File object <File at 0x7f6eb6820690 url=/home/wrlp/Documents/uqac/trimestre-hiver/poo/Project_Docker/data/input/file1.csv scheme=file netloc= path=/home/wrlp/Documents/uqac/trimestre-hiver/poo/Project_Docker/data/input/file1.csv filename=file1.csv>
+1776728715.131758 2026-04-20 19:45:15 MainProcess-153497 MainThread-140113536105344 parsl.data_provider.data_manager:130 stage_in DEBUG: stage_in checking Staging provider NoOpFileStaging()
+1776728715.132204 2026-04-20 19:45:15 MainProcess-153497 MainThread-140113536105344 parsl.data_provider.file_noop:12 can_stage_in DEBUG: NoOpFileStaging checking file <File at 0x7f6eb69ba3f0 url=/home/wrlp/Documents/uqac/trimestre-hiver/poo/Project_Docker/data/input/file1.csv scheme=file netloc= path=/home/wrlp/Documents/uqac/trimestre-hiver/poo/Project_Docker/data/input/file1.csv filename=file1.csv>
+1776728715.132282 2026-04-20 19:45:15 MainProcess-153497 MainThread-140113536105344 parsl.data_provider.data_manager:89 replace_task DEBUG: stage_in checking Staging provider NoOpFileStaging()
+1776728715.132673 2026-04-20 19:45:15 MainProcess-153497 MainThread-140113536105344 parsl.data_provider.file_noop:12 can_stage_in DEBUG: NoOpFileStaging checking file <File at 0x7f6eb69ba3f0 url=/home/wrlp/Documents/uqac/trimestre-hiver/poo/Project_Docker/data/input/file1.csv scheme=file netloc= path=/home/wrlp/Documents/uqac/trimestre-hiver/poo/Project_Docker/data/input/file1.csv filename=file1.csv>
+1776728715.132755 2026-04-20 19:45:15 MainProcess-153497 MainThread-140113536105344 parsl.dataflow.dflow:748 _add_output_deps DEBUG: Adding output dependencies
+1776728715.132829 2026-04-20 19:45:15 MainProcess-153497 MainThread-140113536105344 parsl.dataflow.dflow:989 submit DEBUG: Added output dependencies
+1776728715.132894 2026-04-20 19:45:15 MainProcess-153497 MainThread-140113536105344 parsl.dataflow.dflow:998 submit DEBUG: Gathering dependencies
+1776728715.132967 2026-04-20 19:45:15 MainProcess-153497 MainThread-140113536105344 parsl.dataflow.dflow:1001 submit DEBUG: Gathered dependencies
+1776728715.133032 2026-04-20 19:45:15 MainProcess-153497 MainThread-140113536105344 parsl.dataflow.dflow:1013 submit INFO: Task 1 submitted for App traiter_csv, not waiting on any dependency
+1776728715.133279 2026-04-20 19:45:15 MainProcess-153497 MainThread-140113536105344 parsl.dataflow.dflow:1017 submit DEBUG: Task 1 has AppFuture: <AppFuture at 0x7f6eb68207d0 state=pending>
+1776728715.133369 2026-04-20 19:45:15 MainProcess-153497 MainThread-140113536105344 parsl.dataflow.dflow:540 _update_task_state INFO: Task 1 initializing state to pending
+1776728715.133677 2026-04-20 19:45:15 MainProcess-153497 Task-Launch_0-140113472640704 parsl.dataflow.dflow:538 _update_task_state INFO: Task 0 changing state from pending to launched
+1776728715.133891 2026-04-20 19:45:15 MainProcess-153497 Task-Launch_0-140113472640704 parsl.dataflow.dflow:706 launch_task INFO: Parsl task 0 try 0 launched on executor threads
+1776728715.134218 2026-04-20 19:45:15 MainProcess-153497 Task-Launch_0-140113472640704 parsl.dataflow.dflow:1197 log_std_stream INFO: Standard out for task 0 will not be redirected.
+1776728715.134586 2026-04-20 19:45:15 MainProcess-153497 Task-Launch_0-140113472640704 parsl.dataflow.dflow:1197 log_std_stream INFO: Standard error for task 0 will not be redirected.
+1776728715.134687 2026-04-20 19:45:15 MainProcess-153497 Task-Launch_0-140113472640704 parsl.process_loggers:27 wrapped DEBUG: Normal ending for _launch_if_ready_async on thread Task-Launch_0
+1776728715.134827 2026-04-20 19:45:15 MainProcess-153497 Task-Launch_0-140113472640704 parsl.dataflow.memoization:379 check_memo DEBUG: Task 1 will not be memoized
+1776728715.134516 2026-04-20 19:45:15 MainProcess-153497 MainThread-140113536105344 parsl.dataflow.dflow:940 submit DEBUG: Task 2 will be sent to executor threads
+1776728715.135152 2026-04-20 19:45:15 MainProcess-153497 MainThread-140113536105344 parsl.data_provider.files:55 cleancopy DEBUG: Making clean copy of File object <File at 0x7f6eb69ba650 url=/home/wrlp/Documents/uqac/trimestre-hiver/poo/Project_Docker/data/input/TestPOO.csv scheme=file netloc= path=/home/wrlp/Documents/uqac/trimestre-hiver/poo/Project_Docker/data/input/TestPOO.csv filename=TestPOO.csv>
+1776728715.135366 2026-04-20 19:45:15 MainProcess-153497 MainThread-140113536105344 parsl.data_provider.data_manager:130 stage_in DEBUG: stage_in checking Staging provider NoOpFileStaging()
+1776728715.135848 2026-04-20 19:45:15 MainProcess-153497 MainThread-140113536105344 parsl.data_provider.file_noop:12 can_stage_in DEBUG: NoOpFileStaging checking file <File at 0x7f6eb69ae690 url=/home/wrlp/Documents/uqac/trimestre-hiver/poo/Project_Docker/data/input/TestPOO.csv scheme=file netloc= path=/home/wrlp/Documents/uqac/trimestre-hiver/poo/Project_Docker/data/input/TestPOO.csv filename=TestPOO.csv>
+1776728715.135900 2026-04-20 19:45:15 MainProcess-153497 MainThread-140113536105344 parsl.data_provider.data_manager:89 replace_task DEBUG: stage_in checking Staging provider NoOpFileStaging()
+1776728715.136112 2026-04-20 19:45:15 MainProcess-153497 MainThread-140113536105344 parsl.data_provider.file_noop:12 can_stage_in DEBUG: NoOpFileStaging checking file <File at 0x7f6eb69ae690 url=/home/wrlp/Documents/uqac/trimestre-hiver/poo/Project_Docker/data/input/TestPOO.csv scheme=file netloc= path=/home/wrlp/Documents/uqac/trimestre-hiver/poo/Project_Docker/data/input/TestPOO.csv filename=TestPOO.csv>
+1776728715.136154 2026-04-20 19:45:15 MainProcess-153497 MainThread-140113536105344 parsl.dataflow.dflow:748 _add_output_deps DEBUG: Adding output dependencies
+1776728715.136187 2026-04-20 19:45:15 MainProcess-153497 MainThread-140113536105344 parsl.dataflow.dflow:989 submit DEBUG: Added output dependencies
+1776728715.136213 2026-04-20 19:45:15 MainProcess-153497 MainThread-140113536105344 parsl.dataflow.dflow:998 submit DEBUG: Gathering dependencies
+1776728715.136241 2026-04-20 19:45:15 MainProcess-153497 MainThread-140113536105344 parsl.dataflow.dflow:1001 submit DEBUG: Gathered dependencies
+1776728715.136269 2026-04-20 19:45:15 MainProcess-153497 MainThread-140113536105344 parsl.dataflow.dflow:1013 submit INFO: Task 2 submitted for App traiter_csv, not waiting on any dependency
+1776728715.136290 2026-04-20 19:45:15 MainProcess-153497 MainThread-140113536105344 parsl.dataflow.dflow:1017 submit DEBUG: Task 2 has AppFuture: <AppFuture at 0x7f6eb6821090 state=pending>
+1776728715.136320 2026-04-20 19:45:15 MainProcess-153497 MainThread-140113536105344 parsl.dataflow.dflow:540 _update_task_state INFO: Task 2 initializing state to pending
+1776728715.136929 2026-04-20 19:45:15 MainProcess-153497 Task-Launch_0-140113472640704 parsl.dataflow.dflow:538 _update_task_state INFO: Task 1 changing state from pending to launched
+1776728715.137166 2026-04-20 19:45:15 MainProcess-153497 Task-Launch_0-140113472640704 parsl.dataflow.dflow:706 launch_task INFO: Parsl task 1 try 0 launched on executor threads
+1776728715.137286 2026-04-20 19:45:15 MainProcess-153497 Task-Launch_0-140113472640704 parsl.dataflow.dflow:1197 log_std_stream INFO: Standard out for task 1 will not be redirected.
+1776728715.137405 2026-04-20 19:45:15 MainProcess-153497 Task-Launch_0-140113472640704 parsl.dataflow.dflow:1197 log_std_stream INFO: Standard error for task 1 will not be redirected.
+1776728715.138161 2026-04-20 19:45:15 MainProcess-153497 Task-Launch_0-140113472640704 parsl.process_loggers:27 wrapped DEBUG: Normal ending for _launch_if_ready_async on thread Task-Launch_0
+1776728715.138343 2026-04-20 19:45:15 MainProcess-153497 Task-Launch_0-140113472640704 parsl.dataflow.memoization:379 check_memo DEBUG: Task 2 will not be memoized
+1776728715.138462 2026-04-20 19:45:15 MainProcess-153497 Task-Launch_0-140113472640704 parsl.dataflow.dflow:538 _update_task_state INFO: Task 2 changing state from pending to launched
+1776728715.138529 2026-04-20 19:45:15 MainProcess-153497 Task-Launch_0-140113472640704 parsl.dataflow.dflow:706 launch_task INFO: Parsl task 2 try 0 launched on executor threads
+1776728715.138597 2026-04-20 19:45:15 MainProcess-153497 Task-Launch_0-140113472640704 parsl.dataflow.dflow:1197 log_std_stream INFO: Standard out for task 2 will not be redirected.
+1776728715.138660 2026-04-20 19:45:15 MainProcess-153497 Task-Launch_0-140113472640704 parsl.dataflow.dflow:1197 log_std_stream INFO: Standard error for task 2 will not be redirected.
+1776728715.138724 2026-04-20 19:45:15 MainProcess-153497 Task-Launch_0-140113472640704 parsl.process_loggers:27 wrapped DEBUG: Normal ending for _launch_if_ready_async on thread Task-Launch_0
+1776728715.460827 2026-04-20 19:45:15 MainProcess-153497 ThreadPoolExecutor-threads_0-140113464248000 parsl.dataflow.dflow:538 _update_task_state INFO: Task 0 changing state from launched to exec_done
+1776728715.460971 2026-04-20 19:45:15 MainProcess-153497 ThreadPoolExecutor-threads_0-140113464248000 parsl.dataflow.dflow:1197 log_std_stream INFO: Standard out for task 0 will not be redirected.
+1776728715.461029 2026-04-20 19:45:15 MainProcess-153497 ThreadPoolExecutor-threads_0-140113464248000 parsl.dataflow.dflow:1197 log_std_stream INFO: Standard error for task 0 will not be redirected.
+1776728715.462105 2026-04-20 19:45:15 MainProcess-153497 ThreadPoolExecutor-threads_0-140113464248000 parsl.dataflow.dflow:538 _update_task_state INFO: Task 2 changing state from launched to exec_done
+1776728715.462180 2026-04-20 19:45:15 MainProcess-153497 ThreadPoolExecutor-threads_0-140113464248000 parsl.dataflow.dflow:1197 log_std_stream INFO: Standard out for task 2 will not be redirected.
+1776728715.462218 2026-04-20 19:45:15 MainProcess-153497 ThreadPoolExecutor-threads_0-140113464248000 parsl.dataflow.dflow:1197 log_std_stream INFO: Standard error for task 2 will not be redirected.
+1776728715.463144 2026-04-20 19:45:15 MainProcess-153497 ThreadPoolExecutor-threads_1-140113455855296 parsl.dataflow.dflow:538 _update_task_state INFO: Task 1 changing state from launched to exec_done
+1776728715.463295 2026-04-20 19:45:15 MainProcess-153497 ThreadPoolExecutor-threads_1-140113455855296 parsl.dataflow.dflow:1197 log_std_stream INFO: Standard out for task 1 will not be redirected.
+1776728715.463356 2026-04-20 19:45:15 MainProcess-153497 ThreadPoolExecutor-threads_1-140113455855296 parsl.dataflow.dflow:1197 log_std_stream INFO: Standard error for task 1 will not be redirected.
+1776728715.463888 2026-04-20 19:45:15 MainProcess-153497 MainThread-140113536105344 parsl.dataflow.dflow:1088 atexit_cleanup WARNING: Python is exiting with a DFK still running. You should call parsl.dfk().cleanup() before exiting to release any resources

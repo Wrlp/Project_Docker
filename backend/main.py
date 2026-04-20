@@ -25,7 +25,9 @@ def traiter_csv(inputs=[]):
 
 
 # 1. Lister tous les fichiers CSV du dossier cible
-inputs = glob.glob('../data/input/*.csv')
+# inputs = glob.glob('../data/input/*.csv')
+input_path = os.environ.get('CSV_INPUT_PATH', 'data/input')
+inputs = glob.glob(f'{input_path}/*.csv')
 
 # 2. Lancer les tâches en parallèle
 taches = []

@@ -1,0 +1,30 @@
+services:
+  backend:
+    build: ./backend
+    container_name: csv_backend
+    depends_on:
+      - db
+    volumes:
+      - ./data:/app/data
+    environment:
+      CSV_INPUT_PATH: "/app/data/input"
+      DB_HOST: db
+      DB_PORT: "5432"
+      DB_NAME: csvdb
+      DB_USER: admin
+      DB_PASSWORD: secret
+
+  db:
+    image: postgres:15
+    container_name: csv_db
+    environment:
+      POSTGRES_DB: csvdb
+      POSTGRES_USER: admin
+      POSTGRES_PASSWORD: secret
+    volumes:
+      - pgdata:/var/lib/postgresql/data
+    ports:
+      - "5432:5432"
+
+volumes:
+  pgdata:

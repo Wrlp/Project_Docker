@@ -42,4 +42,3 @@ resultats_finaux = [t.result() for t in taches]
 
 for r in resultats_finaux:
     print(r)
-

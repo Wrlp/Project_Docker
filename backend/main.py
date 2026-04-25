@@ -1,46 +1,73 @@
+import os
+import glob
 import parsl
 from parsl.app.app import python_app
 from parsl.configs.local_threads import config
-import glob
 from parsl.data_provider.files import File
-import os
+from sqlalchemy import create_engine, text
 
-# On charge une configuration locale simple (utilisant les threads)
+# Configuration de la connexion à la BDD
+# On récupère l'URL via l'environnement Docker
+DB_URL = os.getenv('DB_URL', 'postgresql://admin:secret@db:5432/csvdb')
+
+# On crée la table dans la base de données si elle n'existe pas encore
+engine = create_engine(DB_URL)
+with engine.connect() as conn:
+    conn.execute(text("""
+        CREATE TABLE IF NOT EXISTS resultats (
+            id SERIAL PRIMARY KEY,
+            fichier TEXT,
+            moyenne FLOAT,
+            vmin FLOAT,
+            vmax FLOAT,
+            mediane FLOAT,
+            amplitude FLOAT,
+            date_calcul TIMESTAMP DEFAULT CURRENT_TIMESTAMP
+        );
+    """))
+    conn.commit()
+    print("Base de données up")
+
+# On charge une configuration locale
 parsl.load(config)
 
-
 @python_app
-def traiter_csv(inputs=[]):
-    import pandas as pd  # Import interne nécessaire pour Parsl
+def traiter_csv(file_path, url):
+    import pandas as pd  # Imports internes nécessaires pour Parsl
+    import os
+    from sqlalchemy import create_engine, text
 
-    # On récupère le chemin du fichier depuis la liste d'inputs
-    fichier = inputs[0].filepath
+    # On récupère le fichier et on le transforme en dataframe
+    df = pd.read_csv(file_path, header=None)
 
-    df = pd.read_csv(fichier, header=None)
+    # On fait les calculs
+    moyenne = float(df.iloc[:, 0].mean())  # iloc[:, 0] permet de récupérer la colonne sans nom
+    vmin = float(df.iloc[:, 0].min())
+    vmax = float(df.iloc[:, 0].max())
+    mediane = float(df.iloc[:, 0].median())
+    amplitude = float(vmax-vmin)
+    filename = os.path.basename(file_path)  # récupère uniquement le nom du fichier et pas le chemin entier
 
-    # --- Vos calculs ici ---
-    resultat = df.iloc[:, 0].mean()
+    # Connexion à la BDD et ajout des valeurs calculées
+    engine_app = create_engine(url)
+    with engine_app.connect() as con:
+        query = text("INSERT INTO resultats (fichier, moyenne, vmin, vmax, mediane, amplitude) VALUES (:f, :m, :vma, :vmi, :me, :a)")
+        con.execute(query, {"f": filename, "m": moyenne, "vma": vmax, "vmi": vmin, "me": mediane, "a": amplitude})  # Utilisation d'un dictionnaire pour éviter les injections SQL
+        con.commit()
 
-    return f"Résultat pour {fichier}: {resultat}"
+    return f"Succès pour {filename}: moyenne={moyenne}, valeur min={vmin}, valeur max={vmax}, médiane={mediane}, amplitude={amplitude}"
 
 
 # 1. Lister tous les fichiers CSV du dossier cible
-# inputs = glob.glob('../data/input/*.csv')
-input_path = os.environ.get('CSV_INPUT_PATH', 'data/input')
-inputs = glob.glob(f'{input_path}/*.csv')
+file_path = '/app/data/input/*.csv'
+inputs = glob.glob(file_path)
 
-# 2. Lancer les tâches en parallèle
-taches = []
-for f in inputs:
-    # On transforme le chemin string en objet File Parsl
-    argument_fichier = File(os.path.abspath(f))
-
-    # Appel de l'app (ne bloque pas l'exécution)
-    future = traiter_csv(inputs=[argument_fichier])
-    taches.append(future)
-
-# 3. Récupérer les résultats (attend que tout soit fini)
-resultats_finaux = [t.result() for t in taches]
-
-for r in resultats_finaux:
-    print(r)
+if not inputs:
+    print("Erreur : Aucun fichier trouvé dans "+file_path)
+else:
+    # On traite tous les csv
+    taches = [traiter_csv(f, DB_URL) for f in inputs]
+    for t in taches:
+        t.result()  # On envoie les données dans la base
+    
+    print('Tous les fichiers ont été traités')

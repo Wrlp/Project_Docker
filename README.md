@@ -1,7 +1,7 @@
 # 8INF957 - Programmation objet avancée - Hiver 2026 - 11
 ## Projet final 
     28/04/2026
-    Professeur :
+    Professeur : Hamid Mcheick
     Sujet : Plateforme conteneurisée de traitement parallèle de fichiers CSV
 
 ## Membres de l'équipe

@@ -87,6 +87,11 @@ docker compose up --build
 ```
 Le backend attend automatiquement que PostgreSQL soit prêt avant de démarrer (healthcheck).
 
+## Relancer 
+```bash
+docker compose up -d
+```
+
 ### Arrêt
 ```bash
 docker compose down
